@@ -1,0 +1,29 @@
+[package]
+name = "tauri-spike"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Throwaway probe for the S7 feasibility spike (issue #37): Tauri 2 URI-scheme transport into the Axum router, OS keyring, deep links and a single-use callback state."
+
+# Not a workspace member (see `exclude` in the root `Cargo.toml`): this crate is
+# disposable, keeps its own lockfile and is never built by CI.
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+axum = "0.8"
+keyring = "4"
+serde_json = "1"
+solde-api = { path = "../../crates/api" }
+solde-storage = { path = "../../crates/storage" }
+tauri = { version = "2", features = [] }
+tauri-plugin-deep-link = "2"
+tauri-plugin-single-instance = "2"
+tower = { version = "0.5", features = ["util"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
